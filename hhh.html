@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级玩家露娜教官社会精英技术主播机密大坝</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome Font Awesome 图标 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <script>
+        // 配置Tailwind自定义颜色
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#f97316',
+                    },
+                    fontFamily: {
+                        fun: ['"Comic Sans MS"', '"Marker Felt"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            }
+            .bounce-slow {
+                animation: bounce 3s infinite;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex flex-col items-center justify-center p-4">
+    <div class="text-center max-w-2xl w-full bg-white rounded-2xl shadow-lg p-8 transform transition-all duration-300 hover:shadow-xl">
+        <!-- 标题区域 -->
+        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-fun font-bold text-primary mb-6 text-shadow">
+            嘿，我的好基基！
+        </h1>
+        
+        <!-- 主要内容 -->
+        <p class="text-[clamp(1.1rem,3vw,1.5rem)] text-gray-700 mb-8 leading-relaxed">
+            这是我专门为你做的福利姬~ 🌟<br>        
+            点击下面的按钮看看有什么惊喜吧！
+        </p>
+        
+        <!-- 交互按钮 -->
+        <button id="surpriseBtn" class="bg-secondary hover:bg-secondary/90 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-secondary/30 mb-8">
+            <i class="fa fa-gift mr-2"></i>点我有惊喜
+        </button>
+        
+        <!-- 惊喜内容（初始隐藏） -->
+        <div id="surprise" class="hidden mt-6 p-6 bg-yellow-50 rounded-xl border border-yellow-200">
+            <p class="text-xl text-yellow-800 font-fun">
+                基本
+            </p>
+        </div>
+        
+        <!-- 动态元素 -->
+        <div class="mt-10">
+            <span class="inline-block bounce-slow text-3xl">😊</span>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="mt-10 text-gray-500 text-sm">
+        高玩 | 技播
+    </footer>
+
+    <script>
+
+        // 按钮点击事件
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surprise = document.getElementById('surprise');
+        
+        surpriseBtn.addEventListener('click', () => {
+            // 显示惊喜内容
+            surprise.classList.toggle('hidden');
+            
+            // 改变按钮文字
+            if (surprise.classList.contains('hidden')) {
+                surpriseBtn.innerHTML = '<i class="fa fa-gift mr-2"></i>点我有惊喜';
+            } else {
+                surpriseBtn.innerHTML = '<i class="fa fa-arrow-down mr-2"></i>再点隐藏';
+                
+                // 添加出现动画
+                surprise.classList.add('animate-pulse');
+                setTimeout(() => {
+                    surprise.classList.remove('animate-pulse');
+                }, 1000);
+            }
+            
+            // 随机颜色效果
+            const colors = ['#6366f1', '#f97316', '#10b981', '#ef4444', '#8b5cf6'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.querySelector('h1').style.color = randomColor;
+        });
+        
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('div.text-center');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
